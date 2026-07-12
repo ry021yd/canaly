@@ -77,12 +77,13 @@ def parse(dbc_files):
                     length = int(match["length"])
                     byte_order = int(match["byte_order"])  # 0: BE, 1: LE
                     signed = (match["signed"] == '-')
-                    factor = float(match["factor"])
+                    factor_text = match["factor"]
+                    factor = float(factor_text)
                     dec_part = 0
                     if factor.is_integer():
                         factor = int(factor)
                     else:
-                        dec_part = len(str(factor).split('.')[1])
+                        dec_part = len(factor_text.split('.')[1])
                     offset = float(match["offset"])
                     if offset.is_integer():
                         offset = int(offset)
